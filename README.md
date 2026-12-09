@@ -5,6 +5,11 @@
 [![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
 [![Python 3.8+](https://shields.io)](https://python.org)
 [![Status](https://shields.io)]()
+[![DOI](https://zenodo.org)](https://doi.org/10.5281/zenodo.25017774)
+
+doi: "10.5281/zenodo.25017774"
+date-released: 2026-12-09
+
 
 Especificação algorítmica e implementação de referência em **Python 3** (zero dependências externas) de uma arquitetura híbrida em **4 estágios** voltada à filtragem determinística baseada em operações de dígitos, extração recursiva de super-primos e certificação probabilística de primalidade.
 
