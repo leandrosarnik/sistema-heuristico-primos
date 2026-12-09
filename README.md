@@ -1,72 +1,63 @@
-# sistema-heuristico-primos
+# Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos (v3.8)
+### *Heuristic System for Digit Filtering and Fractal Classification of Prime Numbers*
 
-• Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos 
-
-v3.8 disponivel!
-
-[![DOI](https://zenodo.org)](https://doi.org)
-[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
-[![Python 3.8+](https://shields.io)](https://python.org)
 [![Version](https://shields.io)](https://github.com)
+[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
+[![Python 3](https://shields.io)](https://python.org)
 
-
-doi: "10.5281/zenodo.25017774"
-date-released: 2026-12-09
-
-
-Especificação algorítmica e implementação de referência em **Python 3** (zero dependências externas) de uma arquitetura híbrida em **4 estágios** voltada à filtragem determinística baseada em operações de dígitos, extração recursiva de super-primos e certificação probabilística de primalidade.
-
----
-
-## 🏗️ Arquitetura do Pipeline (4 Estágios)
-
-O sistema processa candidatos de forma sequencial e adaptativa de acordo com a ordem de grandeza do número:
-
-1. **Estágio 1 — Peneira de Dígitos (Roda de Base 30.030):**
-   Aplicação progressiva das leis estruturais de dígitos para descarte rápido de compostos múltiplos de `2, 3, 5, 7, 11 e 13`:
-   * **Lei 0:** Paridade (Muro Básico — descarte de pares $> 2$).
-   * **Lei 1:** Terminação Decimal (Escada de Camadas — descarte de múltiplos de $5 > 5$).
-   * **Lei 2:** Soma dos Dígitos (Casamento — descarte de múltiplos de $3 > 3$).
-   * **Lei S1:** Repetição Uniforme (repdigits $> 11$).
-   * **Leis 10, 11 e 12:** Filtros estruturais de dígitos para múltiplos de `7`, `11` e `13`.
-2. **Estágio 2 — Extrator Positivo via Lei 4 Sincronizada ($P_{k+1}$):**
-   Isolamento de super-primos recursivos sincronizados por faixa decimal $[10^k, 10^{k+1})$.
-3. **Estágio 3 — Classificadores Especiais (Leis 6 e 7):**
-   Etiquetagem exata de **Primos de Mersenne** ($2^p - 1$), **Primos de Fermat** ($2^{2^n} + 1$) e **Primos Seguros / Sophie Germain** ($p = 2k + 1$).
-4. **Estágio 4 — Certificação Probabilística (Miller-Rabin):**
-   Aplicação de **40 rodadas** do teste de Miller-Rabin (`random.seed(42)`) aos candidatos sobreviventes com magnitude $n \ge 100.000$, garantindo probabilidade de erro inferior a $4^{-40} \approx 8{,}3 \times 10^{-25}$.
+> **Autor / Author:** Leandro Israel Sarnik  
+> **Local / Location:** Campo Largo, Paraná, Brasil  
+> **Licença / License:** Creative Commons Attribution 4.0 International (CC BY 4.0)  
+> **SHA-256 (`sistema_heuristico_primos-v3.8.py`):** `5c6fcebc50d7db8def6fc63fc18d6951ef5778089c7e6b4cb84bd081d9b9b4ec`
 
 ---
 
-## 📊 Resultados Empíricos (Intervalo $[2, 10.000.000]$)
+## 📌 Visão Geral (Português)
 
-| Métrica | Resultado Auditado |
-| :--- | :--- |
-| **Preservação de Primos Reais** | `664.579 / 664.579` (**0% de perda**) |
-| **Compostos Eliminados no Estágio 1** | `7.979.485 / 9.335.420` (**85,48%** de redução de ruído) |
-| **Super-Primos Extraídos (Lei 4)** | `15` super-primos ($k = 0$ a $k = 3$) |
-| **Subconjuntos Especiais (Leis 6 e 7)** | `7` Mersenne · `5` Fermat · `30.657` Primos Seguros |
+A **versão 3.8** consolida uma arquitetura híbrida multi-escala para filtragem e classificação de números primos, combinando:
+* **Peneira Primorial Avançada (Roda 510.510):** Filtros aritméticos baseados na manipulação de dígitos (Leis 0 a 15) que descartam múltiplos até o primo `23`, repdigits e simetrias pares.
+* **Malha de Quadrados (Lei 16):** Eliminação instantânea de quadrados perfeitos via `math.isqrt` em C antes da certificação probabilística.
+* **Seletor Criptográfico Adaptativo ($\ge 2^{64}$):** Otimização de desempenho que desativa o *Trial Division* global para números menores que $2^{64}$ (evitando sobrecarga de laços no interpretador Python) e o ativa exclusivamente para chaves criptográficas (ex.: 256 bits).
+* **Módulo Geométrico-Combinatório & Escala do Infinito (Leis 17 e 18):** Expansão matricial $3 \times 3$ (triângulo retângulo inferior + combinações $C(6,3)$) e filtros geradores de compostos para indexação recursiva profunda $p(p(p(\dots)))$.
+
+### 📊 Resultados Empíricos (Benchmark v3.8)
+* **Remoção de Compostos (Estágio 1):** `90,14%` (`83.637 / 92.784` compostos barrados antes do Miller-Rabin) com **0% de perda de primos reais**.
+* **Ganho de Performance (Lote de 100.000 números na faixa de $10^6$):** `~1,25s` (ganho de **~34,7%** em relação à versão com Trial Division global).
+* **Escala Criptográfica (5.000 candidatos de 256 bits):** `27 / 27` primos certificados em `~0,24s`.
+
+---
+
+## ⚙️ Arquitetura em 4 Estágios
+
+1. **Estágio 1 — Peneira de Dígitos & Malhas (Roda 510.510 + Leis 0 a 16):** Filtragem determinística de alta velocidade.
+2. **Estágio 2 — Trial Division Condicional ($\ge 2^{64}$):** Varredura de primos de `29` a `7993` ativada apenas para magnitude criptográfica.
+3. **Estágio 3 — Certificação Probabilística (Miller-Rabin 40x):** Certificação com margem de erro $< 4^{-40} \approx 8,3 \times 10^{-25}$.
+4. **Estágio 4 — Classificadores Especiais:** Etiquetagem automática de **Primos de Mersenne** ($2^p - 1$), **Primos de Fermat** ($2^{2^n} + 1$) e **Primos Seguros / Sophie Germain** ($2k + 1$).
 
 ---
 
 ## 🚀 Como Executar
 
-Não há necessidade de instalar bibliotecas externas. Basta ter o **Python 3** instalado:
+O código utiliza **100% a Biblioteca Padrão do Python 3** (sem dependências externas):
 
 ```bash
-python3 sistema_heuristico_primos-v3.4.py
+git clone https://github.com
+cd sistema-heuristico-primos-v3.4
+python3 sistema_heuristico_primos-v3.8.py
 ```
 
 ---
 
-## 📚 Como Citar
+## 🌐 English Summary
 
-Se utilizar este algoritmo ou código em pesquisas ou benchmarks, cite:
-
-> SARNIK, Leandro Israel. **Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos (v3.4)**. Campo Largo, PR: Nota Técnica Independente, 09 dez. 2026. Licença CC BY 4.0.
+**Version 3.8** introduces an adaptive multi-scale architecture for prime number filtering and fractal classification:
+* **Primorial Wheel Sieve (510,510):** Digit-manipulation rules (Laws 0–15) filtering multiples up to prime `23`, repdigits, and even-length palindromes.
+* **Square Mesh (Law 16):** Instant removal of perfect squares using `math.isqrt`.
+* **Adaptive Cryptographic Selector ($\ge 2^{64}$):** Bypasses Python-level trial division for numbers below $2^{64}$, yielding a **~34.7% speed improvement** (`~1.25s` per 100k integers around $10^6$) while preserving cryptographic-grade filtering for 256-bit integers.
+* **Geometric-Combinatorial Module & Infinity Scale (Laws 17–18):** $3 \times 3$ lower-triangle $C(6,3)$ sum generation and recursive prime-index composite filters.
 
 ---
 
-## 📄 Licença
+## 📚 Como Citar / How to Cite (ABNT)
 
-Este projeto está licenciado sob a **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Consulte o arquivo `LICENSE` para mais detalhes.
+> SARNIK, Leandro Israel. *Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos: Arquitetura Adaptativa Multi-Escala com Malha Geométrica e Escala do Infinito*. Campo Largo, PR: Nota Técnica Independente, v3.8, 09 dez. 2026. Licença CC BY 4.0.
