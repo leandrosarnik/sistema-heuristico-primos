@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software ou nota técnica, por favor cite-o conforme abaixo."
+title: "Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos"
+version: "3.4"
+date-released: 2026-12-09
+license: "CC-BY-4.0"
+authors:
+  - family-names: "Sarnik"
+    given-names: "Leandro Israel"
+keywords:
+  - "prime numbers"
+  - "number theory"
+  - "wheel factorization"
+  - "digit sieve"
+  - "miller-rabin"
+  - "python"
