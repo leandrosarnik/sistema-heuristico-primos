@@ -1,16 +1,25 @@
 cff-version: 1.2.0
 message: "Se você utilizar este software ou nota técnica, por favor cite-o conforme abaixo."
 title: "Sistema Heurístico de Filtragem por Dígitos e Classificação Fractal de Números Primos"
-version: "3.4"
-date-released: 2026-12-09
+version: "4.9"
+date-released: 2026-12-10
 license: "CC-BY-4.0"
 authors:
   - family-names: "Sarnik"
     given-names: "Leandro Israel"
+    # Se tiver ORCID, descomente a linha abaixo e adicione seu ID:
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+abstract: "Arquitetura adaptativa multi-escala para primalidade e fatoração, implementando Peneira de Dígitos (Roda 510.510), Certificação Miller-Rabin, Fatoração Recursiva Híbrida (Lei 16, Bhaskara Mod 64/60, ECM de Lenstra e Pollard-Brent) e Mineração de Cadeias Primitivas (Cunningham e Bi-Twin), com API REST embutida em Python puro."
 keywords:
   - "prime numbers"
   - "number theory"
   - "wheel factorization"
   - "digit sieve"
   - "miller-rabin"
+  - "elliptic-curve-method"
+  - "integer factorization"
+  - "cunningham-chain"
+  - "bi-twin-chain"
+  - "api-rest"
   - "python"
+repository-code: "https://github.com/leandrosarnik/sistema-heuristico-primos"
