@@ -7,6 +7,9 @@
 > **Licença / License:** Creative Commons Attribution 4.0 International (CC BY 4.0)  
 > **SHA-256 (`sistema_heuristico_primos-v4.9.py`):** `975f1379f88c9e3416f44c5c18a1e7dd15b069b2633e0a13e5908d62b70785f6`
 
+[![Version](https://shields.io)](https://github.com)
+[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
+[![Python 3](https://shields.io)](https://python.org)
 ---
 
 ## Visão Geral
