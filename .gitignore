@@ -1,3 +1,11 @@
+# -----------------------------------------------------------------------------
+# Específico do Sistema Heurístico de Primos
+# -----------------------------------------------------------------------------
+# Ignorar relatórios automáticos gerados pelo código (manter a Nota Técnica oficial)
+relatorio_*.pdf
+descobertas_*.pdf
+log_execucao.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
