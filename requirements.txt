@@ -1,0 +1,7 @@
+# Dependências opcionais para Dashboard Analítico, API REST e Compilação
+# O núcleo matemático (mineração, testes de primalidade, auditoria RSA e SQLite)
+# funciona nativamente apenas com a biblioteca padrão do Python 3.8+.
+
+matplotlib>=3.7.0
+flask>=3.0.0
+pyinstaller>=6.0.0
